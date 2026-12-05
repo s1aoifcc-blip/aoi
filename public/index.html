@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゲームポータル | メニュー</title><link rel="stylesheet" href="css/style.css?v=5"></head>
+<body><main><div id="loginPanel" class="login-panel">
+  <div class="login-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="login-card">
+    <div class="login-emblem" aria-hidden="true">✦</div>
+    <p class="login-kicker">GAME PORTAL</p>
+    <h1>ゲームポータル</h1>
+    <h2>ようこそ！</h2>
+    <p class="login-description">Googleアカウントでログインして、ゲームを楽しもう。</p>
+    <button id="login" class="google-login" disabled><svg aria-hidden="true" viewBox="0 0 48 48" width="22" height="22"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.6l-6.6-5a12 12 0 0 1-18-6.3H6.1v5.2A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.9 28.1a12 12 0 0 1 0-8.2v-5.2H6.1a20 20 0 0 0 0 18.6z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.9-5.9A19.6 19.6 0 0 0 24 4 20 20 0 0 0 6.1 14.7l6.8 5.2A12 12 0 0 1 24 12z"/></svg>Googleでログイン</button>
+    <p class="login-note">新規登録は不要です</p>
+  </div>
+</div><p id="authResult" role="status" hidden></p>
+<div id="dataPanel" hidden>
+  <header>
+    <h1>メニュー</h1>
+    <p id="auth"></p>
+    <button id="logout">ログアウト</button>
+  </header>
+  <section>
+    <h2>ページ一覧</h2>
+    <a class="page-link" href="Cat/">猫の星集めゲーム →</a><a id="adminLink" class="page-link" href="admin/" hidden>サイト管理 →</a>
+  </section></div>
+
+
+</main><script type="module" src="js/main.js?v=5"></script></body></html>

@@ -1,0 +1,8 @@
+.firebase/
+.firebaserc
+*-debug.log
+.env*
+node_modules/
+!.env.example
+/public/js/firebase-config.js
+.agents/*

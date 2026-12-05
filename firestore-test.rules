@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function google() {
+      return request.auth != null && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function own() {
+      return /databases/$(database)/documents/allowed_users/$(request.auth.token.email);
+    }
+    function allowed() {
+      return google() && exists(own()) && get(own()).data.enabled == true;
+    }
+    function admin() {
+      return allowed() && get(own()).data.role == 'admin';
+    }
+    match /allowed_users/{email} {
+      allow get: if google() && (request.auth.token.email == email || admin());
+      allow list: if admin();
+      allow create: if admin() && email.matches('^[^@/ ]+@[^@/ ]+[.][^@/ ]+$')
+        && request.resource.data.keys().hasAll(['enabled','role'])
+        && request.resource.data.keys().hasOnly(['enabled','role'])
+        && request.resource.data.enabled == true && request.resource.data.role == 'admin';
+      allow update, delete: if false;
+    }
+    match /user/{uid} {
+      allow get: if google() && (request.auth.uid == uid || admin());
+      allow list: if admin();
+      allow create, update: if google() && request.auth.uid == uid
+        && request.resource.data.keys().hasAll(['uid','email','lastLoginAt'])
+        && request.resource.data.keys().hasOnly(['uid','email','lastLoginAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.lastLoginAt == request.time;
+      allow delete: if false;
+    }
+    match /hosting_test/{uid} {
+      allow read, delete: if google() && request.auth.uid == uid;
+      allow create, update: if google() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['message', 'updatedAt'])
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>猫の星集めゲーム｜歩行とジャンプ</title><link rel="stylesheet" href="style.css"></head>
+<body><p id="gateStatus" role="status">認証確認中…</p><main class="wrap" id="gameContent" hidden><header><a href="../">メニューへ戻る</a><h1>🐱 猫の星集めゲーム</h1><p>走ってジャンプして星を全部集めよう！ HTML / CSS / JavaScript の学習用ゲーム</p></header>
+<div class="hud"><span id="status">読み込み中…</span><strong id="score" aria-live="polite">⭐ 0 / 14</strong><span id="coordinates">x: 0 / y: 0</span><button type="button" id="reset">最初から</button></div>
+<div class="game-shell"><canvas id="game" width="960" height="540" aria-label="猫の横スクロールゲーム"></canvas></div><div id="message" class="clear-message" role="status" hidden></div>
+<div class="touch-controls"><button data-key="ArrowLeft" aria-label="左に移動">◀ 左</button><button data-key="Space" class="jump-button">▲ ジャンプ</button><button data-key="ArrowRight" aria-label="右に移動">右 ▶</button></div>
+<section class="help"><h2>操作方法</h2><p><strong>← / → または A / D</strong> で移動、<strong>スペース / ↑ / W</strong> でジャンプ。スマートフォンは下のボタンで操作できます。</p><p>足場に乗って星を集め、すべての星を取るとクリアです。星の位置は main.js の starPositions で変更できます。移動、ジャンプ、重力、衝突判定、横スクロール、星の取得判定を学べます。</p><p class="footnote">素材：添付いただいた猫スプライト画像をコマごとに切り出して利用しています。</p></section></main><script type="module" src="guard.js?v=4"></script></body></html>

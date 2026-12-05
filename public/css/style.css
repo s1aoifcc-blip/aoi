@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:40px auto;padding:0 20px}header{padding:26px;background:#172033;color:white;border-radius:16px}header small{color:#fbbf24;letter-spacing:.12em}h1{margin:8px 0}h2{font-size:20px;margin-top:0}section{background:white;border:1px solid #dbe2ea;border-radius:12px;padding:24px;margin:18px 0}.ok{color:#15803d}button{background:#1759b5;color:white;border:0;border-radius:7px;padding:10px 16px;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}input{display:block;width:100%;padding:12px;border:1px solid #aab5c5;border-radius:6px;font:inherit;margin:8px 0 16px}.actions{display:flex;gap:8px;flex-wrap:wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f7;padding:14px;border-radius:6px}
+
+[hidden]{display:none!important}
+.login-panel{min-height:65vh;display:grid;place-items:center}.page-link{display:block;padding:16px;border:1px solid #dbe2ea;border-radius:8px;color:#1759b5;text-decoration:none}#authResult{color:#b91c1c;text-align:center;overflow-wrap:anywhere}
+
+/* Login screen only */
+body:has(#loginPanel:not([hidden])){background:linear-gradient(135deg,#e0f2fe,#eef2ff 50%,#fdf2f8);min-height:100vh}
+body:has(#loginPanel:not([hidden])) main{margin:0 auto;max-width:100%;padding:24px}
+.login-panel{position:relative;isolation:isolate;min-height:calc(100vh - 48px);min-height:calc(100svh - 48px);overflow:hidden;padding:24px 0}
+.login-decoration{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.login-decoration span{position:absolute;border-radius:50%;width:clamp(140px,30vw,340px);aspect-ratio:1;background:#93c5fd;opacity:.35;filter:blur(24px);animation:login-drift 9s ease-in-out infinite alternate}
+.login-decoration span:nth-child(1){top:8%;left:8%}
+.login-decoration span:nth-child(2){bottom:5%;right:8%;background:#c4b5fd;animation-delay:-3s}
+.login-decoration span:nth-child(3){top:18%;right:20%;width:120px;background:#f9a8d4;animation-delay:-6s}
+.login-card{width:min(100%,440px);padding:clamp(24px,6vw,48px);text-align:center;background:rgba(255,255,255,.94);border:1px solid white;border-radius:28px;box-shadow:0 24px 70px #33415522;animation:login-enter .65s ease-out both}
+.login-emblem{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;font-size:40px;box-shadow:0 10px 24px #6366f140;animation:login-float 3s ease-in-out infinite}
+.login-kicker{font-size:11px;font-weight:700;letter-spacing:.2em;color:#4f46e5;margin:0}
+.login-card h1{font-size:clamp(24px,5vw,32px);line-height:1.3;margin:10px 0 18px}
+.login-card h2{font-size:20px;margin:0 0 8px}
+.login-description{color:#475569;font-size:14px;margin:0 0 28px}
+.google-login{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;background:white;color:#1f2937;border:1px solid #cbd5e1;border-radius:12px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.google-login:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 8px 20px #33415520;background:#f8fafc}
+.google-login:not(:disabled):active{transform:translateY(0)}
+.google-login:focus-visible{outline:3px solid #2563eb;outline-offset:4px}
+.login-note{font-size:12px;color:#64748b;margin:16px 0 0}
+body:has(#loginPanel:not([hidden])) #authResult:not([hidden]){position:relative;margin:-20px auto 0;max-width:440px;padding:12px;background:white;border-radius:12px}
+@keyframes login-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes login-drift{to{transform:translate(24px,-30px) scale(1.12)}}
+@keyframes login-float{50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.login-card,.login-emblem,.login-decoration span{animation:none}.google-login{transition:none}}

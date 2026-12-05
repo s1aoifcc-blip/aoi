@@ -1,0 +1,21 @@
+{
+  "name": "firebase-vanilla-test",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "firebase emulators:start --only hosting",
+    "deploy": "firebase deploy --only hosting",
+    "login": "firebase login",
+    "setup": "firebase use --add",
+    "config": "node scripts/generate-config.cjs",
+    "predev": "npm run config",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "predeploy": "npm run config"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
